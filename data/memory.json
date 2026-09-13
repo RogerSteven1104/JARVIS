@@ -1,0 +1,10 @@
+[
+    {
+        "rol": "usuario",
+        "contenido": "Hola JARVIS"
+    },
+    {
+        "rol": "usuario",
+        "contenido": "Prueba de memoria persistente"
+    }
+]
