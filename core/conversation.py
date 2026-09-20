@@ -27,3 +27,11 @@ class Conversation:
 
     def obtener_mensajes(self):
         return self.mensajes.copy()
+
+    def obtener_ultimos_mensajes_usuario(self, cantidad=1):
+        mensajes_usuario = [
+            mensaje for mensaje in self.mensajes
+            if mensaje["rol"] == "usuario"
+        ]
+        return mensajes_usuario[-cantidad:]
+
