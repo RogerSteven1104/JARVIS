@@ -1,8 +1,9 @@
 from core.conversation import Conversation
 
 
-def test_agregar_mensaje():
-    conversacion = Conversation()
+def test_agregar_mensaje(tmp_path):
+    archivo = tmp_path / "memory.json"
+    conversacion = Conversation(archivo_memoria=archivo)
 
     conversacion.agregar("usuario", "Hola JARVIS")
 
