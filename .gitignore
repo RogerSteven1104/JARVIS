@@ -32,3 +32,6 @@ Thumbs.db
 # Archivos temporales
 *.tmp
 *.temp
+
+# Memoria personal de JARVIS
+data/memory.json
