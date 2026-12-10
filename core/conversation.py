@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 
 class Conversation:
@@ -22,6 +23,7 @@ class Conversation:
         self._guardar_memoria()
 
     def _guardar_memoria(self):
+        Path(self.archivo_memoria).parent.mkdir(parents=True, exist_ok=True)
         with open(self.archivo_memoria, "w", encoding="utf-8") as archivo:
             json.dump(self.mensajes, archivo, ensure_ascii=False, indent=4)
 
