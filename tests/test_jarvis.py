@@ -2,7 +2,9 @@ import logging
 
 from core.conversation import Conversation
 from core.jarvis import Jarvis
+from core.memoria_hechos import MemoriaHechos
 from providers.base_provider import BaseProvider
+from providers.mock_provider import MockProvider
 
 
 class ProveedorQueFalla(BaseProvider):
@@ -10,12 +12,69 @@ class ProveedorQueFalla(BaseProvider):
         raise RuntimeError("fallo simulado")
 
 
+def crear_jarvis(tmp_path, provider=None):
+    return Jarvis(
+        provider or MockProvider(),
+        conversacion=Conversation(archivo_memoria=tmp_path / "memory.json"),
+        memoria=MemoriaHechos(archivo_hechos=tmp_path / "hechos.json"),
+    )
+
+
 def test_error_del_proveedor_se_registra(tmp_path, caplog):
-    conversacion = Conversation(archivo_memoria=tmp_path / "memory.json")
-    jarvis = Jarvis(ProveedorQueFalla(), conversacion=conversacion)
+    jarvis = crear_jarvis(tmp_path, ProveedorQueFalla())
 
     with caplog.at_level(logging.ERROR):
         respuesta = jarvis.procesar("Hola")
 
     assert respuesta == "Lo siento, ocurrió un error al procesar tu solicitud."
     assert "fallo simulado" in caplog.text
+
+
+def test_recuerda_el_nombre(tmp_path):
+    jarvis = crear_jarvis(tmp_path)
+
+    respuesta = jarvis.procesar("Hola, me llamo Roger")
+
+    assert respuesta == "Encantado, Roger. Lo recordaré."
+    assert jarvis.memoria.obtener("nombre") == "Roger"
+
+
+def test_responde_el_nombre_guardado(tmp_path):
+    jarvis = crear_jarvis(tmp_path)
+    jarvis.procesar("Mi nombre es Roger Steven")
+
+    respuesta = jarvis.procesar("¿Cómo me llamo?")
+
+    assert respuesta == "Te llamas Roger Steven."
+
+
+def test_nombre_desconocido(tmp_path):
+    jarvis = crear_jarvis(tmp_path)
+
+    respuesta = jarvis.procesar("¿Cuál es mi nombre?")
+
+    assert respuesta == "Aún no sé tu nombre. Puedes decirme: me llamo ..."
+
+
+def test_nombre_persiste_entre_sesiones(tmp_path):
+    crear_jarvis(tmp_path).procesar("me llamo Roger")
+
+    respuesta = crear_jarvis(tmp_path).procesar("como me llamo")
+
+    assert respuesta == "Te llamas Roger."
+
+
+def test_otros_mensajes_van_al_proveedor(tmp_path):
+    jarvis = crear_jarvis(tmp_path)
+
+    respuesta = jarvis.procesar("¿Qué hora es?")
+
+    assert respuesta == "[SIMULACIÓN] Recibí tu mensaje: ¿Qué hora es?"
+
+
+def test_nombre_se_detiene_en_y(tmp_path):
+    jarvis = crear_jarvis(tmp_path)
+
+    jarvis.procesar("Me llamo Roger y trabajo en un banco")
+
+    assert jarvis.memoria.obtener("nombre") == "Roger"
