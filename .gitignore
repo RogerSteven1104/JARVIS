@@ -35,3 +35,6 @@ Thumbs.db
 
 # Memoria personal de JARVIS
 data/memory.json
+
+# Memoria de hechos personales de JARVIS
+data/hechos.json
