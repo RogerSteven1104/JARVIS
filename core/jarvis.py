@@ -37,13 +37,21 @@ class Jarvis:
         agente = self.router.elegir(mensaje)
 
         if agente is not None:
-            respuesta = agente.ejecutar(mensaje)
+            respuesta = self._ejecutar_agente(agente, mensaje)
         else:
             respuesta = self._responder_con_ia()
 
         self.conversacion.agregar("jarvis", respuesta)
 
         return respuesta
+
+    def _ejecutar_agente(self, agente, mensaje):
+        try:
+            return agente.ejecutar(mensaje)
+
+        except Exception:
+            logging.exception("Error en el agente '%s'.", agente.nombre)
+            return "Lo siento, ocurrió un error al procesar tu solicitud."
 
     def _responder_con_ia(self):
         try:

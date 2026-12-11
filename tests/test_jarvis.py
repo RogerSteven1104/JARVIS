@@ -1,5 +1,6 @@
 import logging
 
+from agents.base_agent import BaseAgent
 from core.conversation import Conversation
 from core.jarvis import Jarvis
 from core.memoria_hechos import MemoriaHechos
@@ -98,3 +99,25 @@ def test_ayuda_lista_todos_los_agentes(tmp_path):
     assert "- nombre:" in respuesta
     assert "- proyectos:" in respuesta
     assert "- ayuda:" in respuesta
+
+
+class AgenteQueFalla(BaseAgent):
+    nombre = "roto"
+    descripcion = "Siempre falla."
+
+    def puede_manejar(self, mensaje):
+        return mensaje == "rompe"
+
+    def ejecutar(self, mensaje):
+        raise RuntimeError("agente roto")
+
+
+def test_error_de_un_agente_no_cierra_jarvis(tmp_path, caplog):
+    jarvis = crear_jarvis(tmp_path)
+    jarvis.router.registrar(AgenteQueFalla())
+
+    with caplog.at_level(logging.ERROR):
+        respuesta = jarvis.procesar("rompe")
+
+    assert respuesta == "Lo siento, ocurrió un error al procesar tu solicitud."
+    assert "agente roto" in caplog.text
