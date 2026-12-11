@@ -1,14 +1,16 @@
 import logging
 
 from agents.agente_nombre import AgenteNombre
+from agents.agente_proyectos import AgenteProyectos
 from config.settings import JARVIS_NAME, JARVIS_VERSION
 from core.conversation import Conversation
 from core.memoria_hechos import MemoriaHechos
+from core.registro_proyectos import RegistroProyectos
 from core.router import Router
 
 
 class Jarvis:
-    def __init__(self, provider, conversacion=None, memoria=None):
+    def __init__(self, provider, conversacion=None, memoria=None, proyectos=None):
         self.provider = provider
         self.name = JARVIS_NAME
         self.version = JARVIS_VERSION
@@ -16,10 +18,14 @@ class Jarvis:
             conversacion = Conversation()
         if memoria is None:
             memoria = MemoriaHechos()
+        if proyectos is None:
+            proyectos = RegistroProyectos()
         self.conversacion = conversacion
         self.memoria = memoria
+        self.proyectos = proyectos
         self.router = Router([
             AgenteNombre(self.memoria),
+            AgenteProyectos(self.proyectos),
         ])
 
     def procesar(self, mensaje):

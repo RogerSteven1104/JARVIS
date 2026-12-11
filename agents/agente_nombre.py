@@ -1,7 +1,7 @@
 import re
-import unicodedata
 
 from agents.base_agent import BaseAgent
+from agents.texto import normalizar
 
 
 PATRON_DECIR_NOMBRE = re.compile(
@@ -11,13 +11,6 @@ PATRON_DECIR_NOMBRE = re.compile(
 )
 
 PREGUNTAS_NOMBRE = ("como me llamo", "cual es mi nombre")
-
-
-def normalizar(texto):
-    """Pasa a minúsculas y quita tildes y signos para comparar textos."""
-    texto = unicodedata.normalize("NFD", texto.lower())
-    texto = "".join(letra for letra in texto if unicodedata.category(letra) != "Mn")
-    return re.sub(r"[^\w\s]", "", texto).strip()
 
 
 class AgenteNombre(BaseAgent):

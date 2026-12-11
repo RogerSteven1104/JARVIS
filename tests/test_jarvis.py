@@ -3,6 +3,7 @@ import logging
 from core.conversation import Conversation
 from core.jarvis import Jarvis
 from core.memoria_hechos import MemoriaHechos
+from core.registro_proyectos import RegistroProyectos
 from providers.base_provider import BaseProvider
 from providers.mock_provider import MockProvider
 
@@ -17,6 +18,7 @@ def crear_jarvis(tmp_path, provider=None):
         provider or MockProvider(),
         conversacion=Conversation(archivo_memoria=tmp_path / "memory.json"),
         memoria=MemoriaHechos(archivo_hechos=tmp_path / "hechos.json"),
+        proyectos=RegistroProyectos(archivo_proyectos=tmp_path / "proyectos.json"),
     )
 
 
@@ -78,3 +80,11 @@ def test_nombre_se_detiene_en_y(tmp_path):
     jarvis.procesar("Me llamo Roger y trabajo en un banco")
 
     assert jarvis.memoria.obtener("nombre") == "Roger"
+
+
+def test_router_envia_proyectos_al_agente(tmp_path):
+    jarvis = crear_jarvis(tmp_path)
+
+    jarvis.procesar("nuevo proyecto JARVIS")
+
+    assert jarvis.procesar("mis proyectos") == "Tus proyectos:\n- JARVIS (activo)"
