@@ -38,3 +38,6 @@ data/memory.json
 
 # Memoria de hechos personales de JARVIS
 data/hechos.json
+
+# Proyectos personales registrados en JARVIS
+data/proyectos.json
