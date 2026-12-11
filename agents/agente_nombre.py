@@ -16,6 +16,7 @@ PREGUNTAS_NOMBRE = ("como me llamo", "cual es mi nombre")
 class AgenteNombre(BaseAgent):
     nombre = "nombre"
     descripcion = "Guarda y recuerda el nombre del usuario."
+    ejemplo = "me llamo Roger / ¿cómo me llamo?"
 
     def __init__(self, memoria):
         self.memoria = memoria

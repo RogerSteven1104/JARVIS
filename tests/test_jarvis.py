@@ -88,3 +88,13 @@ def test_router_envia_proyectos_al_agente(tmp_path):
     jarvis.procesar("nuevo proyecto JARVIS")
 
     assert jarvis.procesar("mis proyectos") == "Tus proyectos:\n- JARVIS (activo)"
+
+
+def test_ayuda_lista_todos_los_agentes(tmp_path):
+    jarvis = crear_jarvis(tmp_path)
+
+    respuesta = jarvis.procesar("ayuda")
+
+    assert "- nombre:" in respuesta
+    assert "- proyectos:" in respuesta
+    assert "- ayuda:" in respuesta

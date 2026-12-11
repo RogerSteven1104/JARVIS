@@ -24,6 +24,7 @@ def limpiar_nombre(texto):
 class AgenteProyectos(BaseAgent):
     nombre = "proyectos"
     descripcion = "Registra tus proyectos, los lista y marca los terminados."
+    ejemplo = "nuevo proyecto JARVIS / mis proyectos / terminé el proyecto JARVIS"
 
     def __init__(self, registro):
         self.registro = registro

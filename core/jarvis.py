@@ -1,5 +1,6 @@
 import logging
 
+from agents.agente_ayuda import AgenteAyuda
 from agents.agente_nombre import AgenteNombre
 from agents.agente_proyectos import AgenteProyectos
 from config.settings import JARVIS_NAME, JARVIS_VERSION
@@ -27,6 +28,7 @@ class Jarvis:
             AgenteNombre(self.memoria),
             AgenteProyectos(self.proyectos),
         ])
+        self.router.registrar(AgenteAyuda(self.router))
 
     def procesar(self, mensaje):
         self.conversacion.agregar("usuario", mensaje)
