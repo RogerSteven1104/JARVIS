@@ -121,3 +121,27 @@ def test_error_de_un_agente_no_cierra_jarvis(tmp_path, caplog):
 
     assert respuesta == "Lo siento, ocurrió un error al procesar tu solicitud."
     assert "agente roto" in caplog.text
+
+
+class ProveedorEspia(BaseProvider):
+    """Guarda el historial que recibe para poder revisarlo en el test."""
+
+    def __init__(self):
+        self.historial_recibido = None
+
+    def responder(self, historial):
+        self.historial_recibido = historial
+        return "ok"
+
+
+def test_ia_recibe_solo_los_ultimos_mensajes(tmp_path, monkeypatch):
+    monkeypatch.setattr("core.jarvis.MAX_MENSAJES_CONTEXTO", 3)
+    espia = ProveedorEspia()
+    jarvis = crear_jarvis(tmp_path, espia)
+
+    for numero in range(4):
+        jarvis.procesar(f"pregunta {numero}")
+
+    assert len(espia.historial_recibido) == 3
+    assert espia.historial_recibido[-1]["contenido"] == "pregunta 3"
+    assert len(jarvis.conversacion.obtener_mensajes()) == 8

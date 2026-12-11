@@ -21,3 +21,15 @@ def test_crea_carpeta_si_no_existe(tmp_path):
     conversacion.agregar("usuario", "Hola JARVIS")
 
     assert archivo.exists()
+
+
+def test_obtener_ultimos_mensajes(tmp_path):
+    conversacion = Conversation(archivo_memoria=tmp_path / "memory.json")
+    for numero in range(5):
+        conversacion.agregar("usuario", f"mensaje {numero}")
+
+    ultimos = conversacion.obtener_ultimos_mensajes(2)
+
+    assert [m["contenido"] for m in ultimos] == ["mensaje 3", "mensaje 4"]
+    assert len(conversacion.obtener_mensajes()) == 5
+    assert conversacion.obtener_ultimos_mensajes(0) == []

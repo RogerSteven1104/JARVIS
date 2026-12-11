@@ -30,6 +30,12 @@ class Conversation:
     def obtener_mensajes(self):
         return self.mensajes.copy()
 
+    def obtener_ultimos_mensajes(self, cantidad):
+        """Devuelve solo los últimos `cantidad` mensajes del historial."""
+        if cantidad <= 0:
+            return []
+        return self.mensajes[-cantidad:]
+
     def obtener_ultimos_mensajes_usuario(self, cantidad=1):
         mensajes_usuario = [
             mensaje for mensaje in self.mensajes

@@ -3,7 +3,7 @@ import logging
 from agents.agente_ayuda import AgenteAyuda
 from agents.agente_nombre import AgenteNombre
 from agents.agente_proyectos import AgenteProyectos
-from config.settings import JARVIS_NAME, JARVIS_VERSION
+from config.settings import JARVIS_NAME, JARVIS_VERSION, MAX_MENSAJES_CONTEXTO
 from core.conversation import Conversation
 from core.memoria_hechos import MemoriaHechos
 from core.registro_proyectos import RegistroProyectos
@@ -55,7 +55,7 @@ class Jarvis:
 
     def _responder_con_ia(self):
         try:
-            historial = self.conversacion.obtener_mensajes()
+            historial = self.conversacion.obtener_ultimos_mensajes(MAX_MENSAJES_CONTEXTO)
             return self.provider.responder(historial)
 
         except Exception:
