@@ -1,0 +1,6 @@
+# Dependencias de JARVIS
+# Instalar con: python -m pip install -r requirements.txt
+#
+# El código de JARVIS solo usa la biblioteca estándar de Python.
+# pytest se usa para ejecutar las pruebas.
+pytest==9.1.1
