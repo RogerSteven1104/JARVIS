@@ -5,8 +5,21 @@ from providers.mock_provider import MockProvider
 from providers.selector import crear_provider
 
 
+def cargar_env():
+    """Carga las variables del archivo .env (como OPENAI_API_KEY), si existe.
+
+    El .env está en .gitignore, así que la clave nunca sube a GitHub.
+    """
+    try:
+        from dotenv import load_dotenv
+    except ImportError:
+        return
+    load_dotenv()
+
+
 def main():
     configurar_logging()
+    cargar_env()
     print("=" * 32)
     print(f"        {JARVIS_NAME} {JARVIS_VERSION}")
     print("=" * 32)

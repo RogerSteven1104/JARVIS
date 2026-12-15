@@ -2,6 +2,8 @@
 # Instalar con: python -m pip install -r requirements.txt
 #
 # openai: cerebro real (solo se usa si existe OPENAI_API_KEY).
+# python-dotenv: lee la clave desde el archivo .env (que no se sube a git).
 # pytest se usa para ejecutar las pruebas.
 pytest==9.1.1
 openai>=3.7.0
+python-dotenv>=1.2.3
