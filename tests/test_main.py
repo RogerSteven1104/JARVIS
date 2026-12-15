@@ -1,4 +1,5 @@
 import main
+from providers.mock_provider import MockProvider
 
 
 class JarvisFalso:
@@ -23,6 +24,9 @@ def simular_entradas(monkeypatch, entradas):
 
     monkeypatch.setattr("builtins.input", input_falso)
     monkeypatch.setattr(main, "Jarvis", JarvisFalso)
+    # Nunca usar la clave real de OpenAI en los tests.
+    monkeypatch.setattr(main, "crear_provider", MockProvider)
+    monkeypatch.setattr(main, "cargar_env", lambda: None)
 
 
 def test_ignora_vacios_y_sale(monkeypatch, capsys):
