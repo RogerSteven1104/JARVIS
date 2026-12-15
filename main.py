@@ -2,6 +2,7 @@ from config.logging_config import configurar_logging
 from config.settings import JARVIS_NAME, JARVIS_VERSION
 from core.jarvis import Jarvis
 from providers.mock_provider import MockProvider
+from providers.selector import crear_provider
 
 
 def main():
@@ -10,11 +11,16 @@ def main():
     print(f"        {JARVIS_NAME} {JARVIS_VERSION}")
     print("=" * 32)
     print()
+    provider = crear_provider()
+    if isinstance(provider, MockProvider):
+        print("Cerebro: simulación (sin clave de OpenAI).")
+    else:
+        print(f"Cerebro: OpenAI ({provider.modelo}).")
+
     print("JARVIS iniciado correctamente.")
     print("Escribe 'ayuda' para ver lo que sé hacer, o 'salir' para cerrar JARVIS.")
     print()
 
-    provider = MockProvider()
     jarvis = Jarvis(provider)
 
     while True:
