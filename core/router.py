@@ -1,5 +1,7 @@
 import logging
 
+from core.sugerencias import corregir_orden
+
 
 class Router:
     """Decide qué agente atiende cada mensaje.
@@ -20,3 +22,14 @@ class Router:
                 logging.info("Router: el agente '%s' atiende el mensaje.", agente.nombre)
                 return agente
         return None
+
+    def sugerir(self, mensaje):
+        """Si el mensaje parece una orden mal escrita, la devuelve corregida.
+
+        Devuelve None si no se parece a ninguna orden.
+        """
+        ordenes = [orden for agente in self.agentes for orden in agente.ordenes]
+        corregido = corregir_orden(mensaje, ordenes)
+        if corregido is None or self.elegir(corregido) is None:
+            return None
+        return corregido
