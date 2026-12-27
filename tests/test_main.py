@@ -13,6 +13,8 @@ class JarvisFalso:
 
 
 def simular_entradas(monkeypatch, entradas):
+    # Evita que el test escriba en el archivo de registros real.
+    monkeypatch.setattr(main, "configurar_logging", lambda: None)
     iterador = iter(entradas)
 
     def input_falso(prompt=""):
@@ -23,8 +25,6 @@ def simular_entradas(monkeypatch, entradas):
 
     monkeypatch.setattr("builtins.input", input_falso)
     monkeypatch.setattr(main, "Jarvis", JarvisFalso)
-    # Evita que el test escriba en el archivo de registros real.
-    monkeypatch.setattr(main, "configurar_logging", lambda: None)
 
 
 def test_ignora_vacios_y_sale(monkeypatch, capsys):
