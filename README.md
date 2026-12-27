@@ -29,6 +29,30 @@ Construir un asistente personal capaz de evolucionar desde una interfaz básica 
 
 ---
 
+## Uso
+
+Se inicia con `python main.py`. Estas órdenes funcionan sin API ni costo:
+
+| Orden | Qué hace |
+|---|---|
+| `ayuda` | Muestra todas las órdenes |
+| `me llamo Ro` / `¿cómo me llamo?` | Guarda y recuerda tu nombre |
+| `nuevo proyecto JARVIS` | Registra un proyecto |
+| `mis proyectos` | Lista los proyectos, su avance y su próximo paso |
+| `ver proyecto JARVIS` | Muestra un proyecto con sus tareas numeradas |
+| `fecha de JARVIS: 15/01/2027` | Pone la fecha límite del proyecto |
+| `nueva tarea en JARVIS: probar el menú para mañana` | Agrega una tarea; la fecha es opcional |
+| `mis tareas` | Lista las tareas pendientes de todos los proyectos |
+| `próximo paso de JARVIS: probar el menú` | Agrega una tarea y la pone primero. Con un número (`próximo paso de JARVIS: 2`) elige una que ya existe |
+| `terminé la tarea 1 de JARVIS` | Marca una tarea como hecha |
+| `terminé el proyecto JARVIS` | Marca un proyecto como terminado |
+
+Las fechas pueden ser `15/01/2027`, `15/01`, `15 de enero`, `hoy`, `mañana` o un día como `viernes`.
+
+Si una orden tiene un error de escritura, JARVIS pregunta qué quisiste decir. Los registros técnicos se guardan en `logs/jarvis.log`.
+
+---
+
 ## Roadmap
 
 ### FASE 0 — Planificación

@@ -9,6 +9,7 @@ class AgenteAyuda(BaseAgent):
     nombre = "ayuda"
     descripcion = "Muestra lo que JARVIS sabe hacer."
     ejemplo = "ayuda"
+    ordenes = ("ayuda", "comandos", "qué puedes hacer")
 
     def __init__(self, router):
         # Recibe el router para leer la lista de agentes registrados.

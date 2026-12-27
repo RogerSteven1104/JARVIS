@@ -145,3 +145,55 @@ def test_ia_recibe_solo_los_ultimos_mensajes(tmp_path, monkeypatch):
     assert len(espia.historial_recibido) == 3
     assert espia.historial_recibido[-1]["contenido"] == "pregunta 3"
     assert len(jarvis.conversacion.obtener_mensajes()) == 8
+
+
+def test_orden_mal_escrita_se_confirma_con_si(tmp_path):
+    jarvis = crear_jarvis(tmp_path)
+
+    assert jarvis.procesar("nuevo proyeto Prueba") == (
+        "¿Quisiste decir: nuevo proyecto Prueba? Responde sí o no."
+    )
+    assert jarvis.proyectos.listar() == []
+
+    assert jarvis.procesar("Sí") == "Proyecto 'Prueba' registrado."
+
+
+def test_orden_mal_escrita_se_rechaza_con_no(tmp_path):
+    jarvis = crear_jarvis(tmp_path)
+    jarvis.procesar("nuevo proyeto Prueba")
+
+    assert "no hice nada" in jarvis.procesar("no")
+    assert "[SIMULACIÓN]" in jarvis.procesar("sí")
+    assert jarvis.proyectos.listar() == []
+
+
+def test_sugerencia_se_olvida_con_otra_orden(tmp_path):
+    jarvis = crear_jarvis(tmp_path)
+    jarvis.procesar("nuevo proyeto Prueba")
+    jarvis.procesar("mis proyectos")
+
+    assert "[SIMULACIÓN]" in jarvis.procesar("sí")
+    assert jarvis.proyectos.listar() == []
+
+
+def test_todas_las_ordenes_mal_escritas_llegan_a_un_agente(tmp_path):
+    jarvis = crear_jarvis(tmp_path)
+    jarvis.procesar("nuevo proyecto JARVIS")
+    router = jarvis.router
+
+    for agente in router.agentes:
+        for orden in agente.ordenes:
+            palabras = orden.replace("...", "JARVIS").split()
+            # Quita la penúltima letra de la palabra más larga de la orden.
+            larga = max((p for p in palabras if p != "JARVIS"), key=len)
+            palabras[palabras.index(larga)] = larga[:-2] + larga[-1]
+            assert router.sugerir(" ".join(palabras)) is not None, orden
+
+
+def test_tarea_con_me_llamo_no_cambia_el_nombre(tmp_path):
+    jarvis = crear_jarvis(tmp_path)
+    jarvis.procesar("nuevo proyecto Web")
+
+    jarvis.procesar("nueva tarea en Web: escribir me llamo Pedro")
+
+    assert jarvis.memoria.obtener("nombre") is None
